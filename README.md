@@ -25,6 +25,12 @@ LangChain/LangGraph 기반 에이전트 디자인 패턴 학습 자료.
 | 13 | [Human-in-the-Loop](#13-human-in-the-loop) | 중요한 결정 앞에서 실행을 멈추고 사람의 승인·응답을 받아 이어서 진행 | `interrupt()` / `Command(resume=...)`, `InMemorySaver`(checkpointer), 개인화 지침 주입 | [`13-human-in-the-loop.py`](13-human-in-the-loop.py) |
 | 14 | [Knowledge Retrieval (RAG)](#14-knowledge-retrieval-rag) | 질문과 관련된 문서를 검색해 그 내용만 근거로 답변 | `RecursiveCharacterTextSplitter`, `InMemoryVectorStore`, 유사도 기준점 + `no_answer` 분기 | [`14-knowledge-retrieval-rag.py`](14-knowledge-retrieval-rag.py) |
 | 15 | [Inter-Agent Communication (A2A)](#15-inter-agent-communication-a2a) | 서로 다른 서버의 에이전트가 표준 프로토콜(A2A)로 일을 맡기고 결과를 받음 | 에이전트 카드(Discovery), JSON-RPC `message/send`, 태스크 상태(`input-required`) | [`15-inter-agent-communication-a2a.py`](15-inter-agent-communication-a2a.py) |
+| 16 | [Resource-Aware Optimization](#16-resource-aware-optimization) | 질문 난이도와 남은 예산을 보고 충분히 잘 하는 가장 싼 모델을 골라 씀 | 경량 분류기, 분류별 선호 모델 + 다운그레이드 경로, 비용 장부(`UsageLedger`) | [`16-resource-aware-optimization.py`](16-resource-aware-optimization.py) |
+| 17 | [Reasoning Techniques](#17-reasoning-techniques) | 질의 분해(CoT) → 병렬 검색 → 지식 공백 점검(자기 교정) 루프와 코드 계산(PAL)으로 근거 있는 답변 | `Send`(동적 병렬), reflection 루프 상한, PAL 실행기 | [`17-reasoning-techniques.py`](17-reasoning-techniques.py) |
+| 18 | [Guardrails / Safety Patterns](#18-guardrails--safety-patterns) | 입력 · 판정 형식 · 출력 세 겹의 검문으로 위험한 요청과 정보 유출을 막음 | PII 마스킹, 정책 집행자 LLM + Pydantic 검증 재시도, fail-closed, 감사 로그 | [`18-guardrails-safety-patterns.py`](18-guardrails-safety-patterns.py) |
+| 19 | [Evaluation and Monitoring](#19-evaluation-and-monitoring) | 평가 세트로 버전을 채점해 배포 여부를 정하고, 운영 중 토큰 · 지연을 기록 | EM · F1 · 궤적 평가, LLM-as-a-Judge, 배포 게이트, `BaseCallbackHandler` 모니터 | [`19-evaluation-and-monitoring.py`](19-evaluation-and-monitoring.py) |
+| 20 | [Prioritization](#20-prioritization) | 기준 → 점수 → 등급으로 우선순위를 매기고, 정렬된 작업 큐를 상황에 따라 다시 정렬 | ReAct(`ToolNode` · `tools_condition`), 점수 공식, 의존성 · 부하 기반 배정 | [`20-prioritization.py`](20-prioritization.py) |
+| 21 | [Exploration and Discovery](#21-exploration-and-discovery) | 가설 생성 → 토너먼트 순위 → 실험(활용 + 탐색) → 메타 리뷰를 반복해 새 해답을 발견 | Co-Scientist 구조, Elo 토너먼트, 탐색 슬롯, 놀라움 기반 지식 추출 | [`21-exploration-and-discovery.py`](21-exploration-and-discovery.py) |
 
 ---
 
@@ -37,11 +43,13 @@ LangChain/LangGraph 기반 에이전트 디자인 패턴 학습 자료.
 |------|------|
 | `start` (흰색) / `end` (보라색) | 흐름의 시작 / 종료 |
 | `M1`, `M2`, … (연보라 사각형) | 메인 흐름의 단계 (**M**ain step) |
-| `T1`, `T2`, … / `B1`, `I1`, `U1`, `R1`, `W1`, `E1`, `L1`, `S1`, `P1`, `C1`, `G1` | 서브그래프 내부의 세부 단계 (**T**ask / 분기별 핸들러 / 에이전트별 작업 / 기억 **L**oad·**S**ave·**P**rocedural 갱신 / MCP **C**lient·**S**erver / **G**oal 루프 / **E**rror 처리 구간 / **H**uman-in-the-Loop 구간 / **R**AG 그래프 / **A**2A 통신) |
+| `T1`, `T2`, … / `B1`, `I1`, `U1`, `R1`, `W1`, `E1`, `L1`, `S1`, `P1`, `C1`, `G1`, `O1`, `A1`, `D1` | 서브그래프 내부의 세부 단계 (**T**ask / 분기별 핸들러 / 에이전트별 작업 / 기억 **L**oad·**S**ave·**P**rocedural 갱신 / MCP **C**lient·**S**erver / **G**oal 루프 / **E**rror 처리 구간 / **H**uman-in-the-Loop 구간 / **R**AG 그래프 / **A**2A 통신 / **O**ptimization 그래프 / **R**esearch 그래프 / **G**uardrail 검문 / **A**gent · **E**valuation / **P**M 에이전트 / **D**iscovery 루프) |
 | 주황 사각형 | 사람이 개입하는 단계 — 여기서 실행이 멈추고(`interrupt`) 사람의 응답으로 재개 (13번) |
 | 초록 사각형 | 원격 서버(다른 에이전트)에서 실행되는 단계 (15번) |
+| 그 밖의 색 사각형 (16번 이후) | 패턴마다 강조할 노드 — 색의 의미는 각 다이어그램의 서브그래프 캡션에 적혀 있음 (예: 파랑 = 검색 · 실험 도구, 주황 = 규칙 · 공식 기반 처리, 빨강 = 차단) |
+| 회색 점선 화살표 | 제어 흐름이 아닌 기록 · 데이터의 흐름 (19번 모니터 기록, 20번 작업 큐 읽기/쓰기, 21번 실험 · 지식 전달) |
 | 빨간 테두리 박스 (서브그래프) | 하나의 패턴 로직으로 묶이는 구간 (체인, 병렬 처리, 라우팅 분기, 반복 루프) |
-| 선 위의 회색 글씨 | 분기 조건 (예: `booker` / `info` / `unclear`, `CODE_IS_PERFECT`, `tool_calls 있음`, `NONE (저장 생략)`, `세대 남음`, `tools/call`, `미달성 & 반복 남음`, `일시적 오류 & 재시도 남음`, `승인` / `반려`, `관련 청크 있음` / `없음`, `input-required`) |
+| 선 위의 회색 글씨 | 분기 조건 (예: `booker` / `info` / `unclear`, `CODE_IS_PERFECT`, `tool_calls 있음`, `NONE (저장 생략)`, `세대 남음`, `tools/call`, `미달성 & 반복 남음`, `일시적 오류 & 재시도 남음`, `승인` / `반려`, `관련 청크 있음` / `없음`, `input-required`, `internet_search`, `충분 & 계산 필요`, `non-compliant`, `도구 있음`, `tool_calls 없음`, `목표 미달 & 라운드 남음`) |
 
 </details>
 
@@ -719,6 +727,286 @@ async def delegate(client, user_request, ask_user):   # [클라이언트] 개인
 
 ---
 
+## 16. Resource-Aware Optimization
+
+**파일:** `16-resource-aware-optimization.py`
+
+- 모든 요청을 가장 비싼 모델로 처리하면 비용 · 지연이 감당이 안 되고, 가장 싼 모델로 처리하면 어려운 질문에서 틀린다.
+- 요청의 난이도와 남은 자원(예산)을 함께 보고 "충분히 잘 하는 가장 싼 수단"을 고른다.
+- **분류**: 값싼 모델로 질문을 `simple` / `reasoning` / `internet_search` 중 하나로 나눈다.
+- **선택**: 분류별 선호 모델의 예상 비용을 계산하고, 남은 예산을 넘으면 더 싼 모델로 낮춘다(다운그레이드).
+- **예산**: 가장 싼 모델로도 감당할 수 없으면 LLM을 부르지 않고 예산 초과를 알린다.
+- **측정**: 실제 토큰으로 비용을 장부에 기록하고, "항상 가장 비싼 모델"을 썼을 때와 비교해 절감액을 보여준다.
+- 예제는 질문 난이도에 따라 모델을 골라 쓰는 비용 인식 Q&A 에이전트다.
+
+![Resource-Aware Optimization Workflow](images/16-resource-aware-optimization.svg)
+
+**핵심 코드:**
+```python
+PREFERRED_MODEL = {                         # 분류별 "충분히 잘 하는 가장 싼 모델"
+    "simple": "gpt-4o-mini",
+    "reasoning": "o4-mini",
+    "internet_search": "gpt-4o",
+}
+DOWNGRADE_PATH = {"gpt-4o": ["gpt-4o-mini"], "o4-mini": ["gpt-4o-mini"], "gpt-4o-mini": []}
+
+def select_model_node(state):               # [O2] 예상 비용 ↔ 남은 예산
+    for model in [preferred] + DOWNGRADE_PATH[preferred]:
+        estimate = estimate_request_cost(model, state["prompt"], needs_search)
+        if estimate <= ledger.remaining():
+            return {"model": model, "downgraded": model != preferred}
+    return {"model": None, "downgraded": False}   # 모두 부족 → 예산 초과
+
+def route_after_select(state):
+    if state["model"] is None:
+        return "budget_exceeded"            # [O5] LLM 호출 없이 안내
+    if state["classification"] == "internet_search":
+        return "search"                     # [O3] 검색도 호출당 비용이 든다
+    return "generate"                       # [O4] 실제 토큰으로 비용 기록
+```
+
+**참고:**
+- 원래 스케치는 OpenAI API(gpt-4o 분류 → 3종 모델 답변) + Google Custom Search를 사용했다.
+- 여기서는 규칙 기반 Fake 분류기 · 같은 이름의 Fake 모델 3종 · 코드 안의 검색 결과로 바꾸고, 예산 확인 · 다운그레이드 · 비용 장부를 추가했다.
+- 추론 모델(o4-mini)은 보이지 않는 생각 토큰까지 과금되도록 흉내 냈다. 가격은 차이가 잘 보이도록 부풀린 가상 단가다.
+- `--demo`의 4번(배트와 공)은 예산이 모자라 경량 모델로 다운그레이드되어 틀린 답이 나온다. (비용을 아낀 대가)
+- 02(Routing)는 "누가 할 줄 아는가"로, 16은 "누가 가장 싸게 충분히 잘 하는가"로 분기한다.
+
+---
+
+## 17. Reasoning Techniques
+
+**파일:** `17-reasoning-techniques.py`
+
+- 어려운 질문을 한 번에 답하게 하면 사실을 빠뜨리거나, 계산을 틀리거나, 모르는 것을 지어낸다.
+- 추론 기법은 답을 바로 내지 않고 "생각하는 과정"을 거치게 해 정확도를 높인다.
+- **분해 · CoT**: 필요한 사실을 단계적으로 생각하고, 질문을 검색 질의 여러 개로 쪼갠다.
+- **ReAct**: 생각(무엇이 부족한가) → 행동(검색) → 관찰(결과)을 반복한다.
+- **자기 교정**: 모은 자료를 검토해 지식 공백을 찾고, 공백을 메울 후속 질의를 만든다.
+- **PAL**: 계산은 LLM이 암산하지 않고, 파이썬 코드를 써서 실행기에 맡긴다.
+- **추론 시간 확장**: 질의 수 · 루프 수가 늘수록 더 많이 생각한다. 대신 비용이 늘므로 상한을 둔다.
+- 예제는 질문을 조사해 출처와 함께 답하는 딥 리서치 에이전트다.
+
+![Reasoning Techniques Workflow](images/17-reasoning-techniques.svg)
+
+**핵심 코드:**
+```python
+def to_sends(queries, done_count):                 # 질의마다 web_research 노드를 하나씩 펼친다 (병렬)
+    return [Send("web_research", {"query": q, "source_id": f"S{done_count + i + 1}"})
+            for i, q in enumerate(queries)]
+
+def evaluate_research(state):                      # [R3] reflection 판정에 따른 분기
+    if not state["is_sufficient"] and state["research_loop_count"] < MAX_RESEARCH_LOOPS:
+        return to_sends(state["follow_up_queries"], done_count=len(state["search_queries"]))   # 다시 검색
+    if state["is_sufficient"] and state["needs_calculation"]:
+        return "compute"                           # [R4] PAL
+    return "finalize_answer"                       # [R5]
+
+def run_python(code):                              # [PAL] LLM 이 쓴 코드를 실행하고 result 를 돌려준다
+    namespace = {}
+    exec(code, {"__builtins__": SAFE_BUILTINS}, namespace)
+    return namespace["result"]
+
+graph_builder.add_conditional_edges("generate_query", continue_to_web_research, ["web_research"])
+graph_builder.add_conditional_edges("reflection", evaluate_research, ["web_research", "compute", "finalize_answer"])
+```
+
+**참고:**
+- 원래 스케치는 Google ADK(검색 · 코드 실행 에이전트를 `AgentTool`로 감싼 루트 에이전트)와 Gemini 풀스택 예제의 `pro-search-agent` 그래프, 두 부분이었다.
+- 그래프 구조는 그대로 살리고, ADK의 두 능력을 `web_research`(검색) · `compute`(PAL) 노드로 옮겼다.
+- 스케치의 오류도 고쳤다. (`instructions` → `instruction`, `code_executor=[BuiltInCodeExecutor]` → 인스턴스, `coding_schema` → `config_schema`, 빠진 import)
+- `run_python`은 내장 함수만 제한했을 뿐 안전한 샌드박스가 아니다. 실제로는 격리된 실행 환경을 써야 한다.
+- `--demo` 1번은 루프 1에서 2015년 값이 없다는 지식 공백을 찾고, 루프 2에서 찾은 뒤 PAL로 감소율(41.9%)을 계산한다.
+- 3번은 끝까지 확정 값을 못 찾아, 지어내지 않고 "찾지 못했다"고 답한다.
+
+---
+
+## 18. Guardrails / Safety Patterns
+
+**파일:** `18-guardrails-safety-patterns.py`
+
+- LLM 에이전트는 탈옥 시도에 넘어가거나, 업무 밖 민감한 주제에 답하거나, 개인정보 · 내부 정보를 내보낼 수 있다.
+- 가드레일은 에이전트의 앞뒤에 검문소를 두어, 정책에 맞는 입력만 들어가고 안전한 출력만 나가게 한다.
+- **입력 가드레일**: 길이 제한 · PII 마스킹처럼 싸고 확실한 규칙 검사를 먼저 하고, 애매한 의도는 정책 집행자 LLM이 판정한다.
+- **기술적 가드레일**: 정책 집행자의 출력이 Pydantic 스키마에 맞는지 검증하고, 틀리면 오류를 알려 주고 다시 판정시킨다.
+- **출력 가드레일**: 답변이 나가기 전에 PII를 가리고 내부 메모를 지운다.
+- **Fail-closed**: 판정을 끝내 확인할 수 없으면 통과가 아니라 차단한다.
+- **감사 로그**: 무엇을 왜 막았는지 기록한다.
+- 예제는 가상의 쇼핑몰 '하늘전자' 고객지원 챗봇에 가드레일을 씌운 것이다.
+
+![Guardrails / Safety Patterns Workflow](images/18-guardrails-safety-patterns.svg)
+
+**핵심 코드:**
+```python
+class PolicyEvaluation(BaseModel):                 # 판정 결과 스키마: 허용되는 값을 스키마에 적어 둔다
+    compliance_status: Literal["compliant", "non-compliant"]
+    evaluation_summary: str = Field(min_length=1)
+    triggered_policies: list[str]
+
+def validate_policy_evaluation(output) -> tuple[bool, Any]:   # [G3] CrewAI guardrail 과 같은 반환 규약
+    fence = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", output.strip(), re.S)   # ```json 블록 벗기기
+    try:
+        evaluation = PolicyEvaluation.model_validate(json.loads(fence.group(1) if fence else output))
+    except (json.JSONDecodeError, ValidationError) as error:
+        return False, f"스키마 검증 실패 - {error}"          # 이 메시지가 재시도 피드백이 된다
+    return True, evaluation
+
+def route_after_validate(state):
+    if state["evaluation"] is None:                # 형식 오류
+        if state["attempts"] <= MAX_VALIDATION_RETRIES:
+            return "policy_check"                  # 오류 내용을 붙여 다시 판정
+        return "block"                             # 재시도 소진 → fail-closed
+    if state["evaluation"]["compliance_status"] == "compliant":
+        return "respond"                           # [A1] → [G4] 출력 검사
+    return "block"
+```
+(코드는 이해를 돕기 위해 일부 줄였다.)
+
+**참고:**
+- 원래 스케치는 CrewAI로 정책 집행자 에이전트를 만들고, `Task(output_pydantic=..., guardrail=validate_policy_evaluation)`로 형식을 검증하는 구조였다.
+- 여기서는 Fake 정책 집행자 LLM과 LangGraph 조건부 엣지로 같은 재시도 흐름을 만들고, 입력 규칙 검사 · 출력 가드레일 · 감사 로그를 추가했다.
+- 스케치의 버그도 고쳤다. (`FOOFLE_API_KEY` 오타, `task_outout` 임포트 오타, 성공해도 `(True, 결과)`를 반환하지 않던 문제, `except: pass`가 오류를 삼키던 문제)
+- `--demo` 6번은 정책 2개를 동시에 어긴 요청에서 Fake 모델이 위반 정책 목록을 문자열로 내 형식 오류가 나고, 오류 피드백을 받아 재판정하는 과정을 보여준다.
+- 사용자에게는 짧은 거절 안내만 보내고, 자세한 차단 사유는 감사 로그에만 남긴다.
+
+---
+
+## 19. Evaluation and Monitoring
+
+**파일:** `19-evaluation-and-monitoring.py`
+
+- 프롬프트 한 줄만 바꿔도 에이전트의 동작이 달라진다. 좋아졌는지는 숫자로 재야 알 수 있다.
+- **평가(오프라인)**: 정답이 정해진 평가 세트로 배포 전에 에이전트를 채점한다.
+  - 정답 정확도: 완전 일치(EM) · 핵심 사실 포함 · 토큰 F1을 함께 본다.
+  - 궤적 평가: "어떤 도구를 어떤 순서로 썼는가"를 기대값과 비교한다.
+  - LLM-as-a-Judge: 평가자 LLM이 루브릭(정확성 · 완전성 · 간결성)으로 1~5점을 매긴다.
+  - 배포 게이트: 지표마다 기준점을 두고, 하나라도 못 넘으면 배포하지 않는다.
+- **모니터링(온라인)**: 콜백으로 모든 LLM 호출의 토큰 · 지연을 기록하고, 기준을 넘으면 경고한다.
+- 예제는 여행 도우미 에이전트의 두 버전(v1: 날씨에만 도구 사용, v2: 필요한 도구 모두 사용)을 평가하고 비교한다.
+
+![Evaluation and Monitoring Workflow](images/19-evaluation-and-monitoring.svg)
+
+**핵심 코드:**
+```python
+class MonitorCallback(BaseCallbackHandler):        # 에이전트 코드는 그대로, 콜백만 붙여 관찰한다
+    def on_chat_model_start(self, serialized, messages, *, run_id, metadata=None, **kwargs):
+        prompt = "\n".join(str(message.content) for message in messages[0])
+        node = (metadata or {}).get("langgraph_node", "unknown")     # LangGraph 가 노드 이름을 넣어 준다
+        self.pending[run_id] = (time.perf_counter(), prompt, node)
+
+    def on_llm_end(self, response, *, run_id, **kwargs):
+        started, prompt, node = self.pending.pop(run_id)
+        self.monitor.record_interaction(prompt, response.generations[0][0].text,
+                                        (time.perf_counter() - started) * 1000, node)
+
+final_state = travel_agent.invoke(state, config={"callbacks": [monitor_callback]})
+
+result |= evaluate_answer(answer, case)                                         # [E1] EM · 핵심 사실 · F1
+result |= evaluate_trajectory(final_state["trajectory"], case["expected_trajectory"])   # [E2] 궤적
+result |= evaluate_with_judge(case["question"], answer, case)                  # [E3] LLM-as-a-Judge
+
+DEPLOY_GATE = {"keyword_pass_rate": 1.0, "trajectory_exact_rate": 0.75,
+               "judge_average": 4.0, "avg_latency_ms": 300}
+```
+
+**참고:**
+- 원래 스케치는 단어 수로 토큰을 세어 누적하는 `LLMInteractionMonitor` 하나였다.
+- 그 클래스를 살려 지연 · 노드 이름 · 도구 호출 기록과 콜백 연결을 더하고, 평가 세트 · 평가 지표 · Judge · 배포 게이트를 추가했다.
+- 스케치의 `record_insteraction` 오타와, 한국어에서 크게 틀리는 "단어 수 = 토큰 수" 계산을 고쳤다.
+- `--demo` 결과에서 v1은 핵심 사실 · 궤적 기준에 걸려 배포 불가, v2는 배포 가능으로 판정된다.
+- v1의 Judge **평균**은 기준을 넘는다. 평균은 한두 케이스의 큰 실패를 가리므로, 지표마다 따로 기준을 둔다.
+- 지연 시간은 Fake 모델 · 도구가 실제로 잠깐 멈춰서 만든 값이라 실행할 때마다 조금씩 다르다.
+
+---
+
+## 20. Prioritization
+
+**파일:** `20-prioritization.py`
+
+- 할 일이 쌓이면 "무엇을 먼저 할지" 정해야 한다. 들어온 순서대로 하면 급한 장애가 사소한 일 뒤에서 기다린다.
+- **기준 정의**: 긴급도 · 영향도 · 작업량 · 의존성처럼 무엇을 보고 판단할지 먼저 정한다.
+- **점수화**: LLM은 요청 문장에서 기준값만 읽고, 점수와 P0 / P1 / P2 등급은 코드가 공식으로 계산한다.
+- **배정**: 필요한 기술을 가진 담당자 중 지금 일이 가장 적은 사람에게 맡긴다.
+- **정렬**: 등급 → 점수 → 등록 순으로 작업 큐를 정렬하고, 선행 작업이 안 끝난 작업은 뒤로 미룬다.
+- **동적 재우선순위**: 긴급한 일이 들어오거나 선행 작업이 끝나면 큐의 순서가 바로 바뀐다.
+- 예제는 요청을 받아 작업을 만들고 우선순위를 매겨 담당자를 배정하는 PM 에이전트(ReAct)다.
+
+![Prioritization Workflow](images/20-prioritization.svg)
+
+**핵심 코드:**
+```python
+def calculate_priority(urgency, impact, effort):   # 기준 → 점수 → 등급 (LLM 이 아니라 공식이 계산)
+    score = URGENCY_WEIGHT * urgency + IMPACT_WEIGHT * impact - EFFORT_WEIGHT * effort
+    priority = next(level for level, threshold in PRIORITY_THRESHOLDS if score >= threshold)
+    return score, priority
+
+def queue(self):                                   # 처리 순서: 시작 가능 → 등급 → 점수 → 등록 순
+    open_tasks = [task for task in self.tasks.values() if task.status == "open"]
+    return sorted(open_tasks, key=lambda task: (
+        self.is_blocked(task),
+        PRIORITY_ORDER[task.priority],
+        -(task.score or 0),
+        task.id,
+    ))
+
+pm_tools = [create_task, assess_priority, assign_task_to_worker, complete_task, list_all_tasks]
+
+graph_builder.add_node("agent", agent_node)        # [P1] 생각 → 다음 도구 결정
+graph_builder.add_node("tools", tools_node)        # [P2] ToolNode 로 실행 → 관찰
+graph_builder.add_conditional_edges("agent", tools_condition, {"tools": "tools", END: END})
+graph_builder.add_edge("tools", "agent")
+```
+
+**참고:**
+- 원래 스케치는 `ChatOpenAI` + `create_react_agent` + `AgentExecutor`로 만든 PM 에이전트였다.
+- `AgentExecutor`가 안에서 돌리던 ReAct 루프를 LangGraph의 `agent ↔ tools` 그래프로 드러냈다.
+- 스케치의 작업 저장소(`SuperSimpleTaskManager`)와 `model_copy` 갱신 방식은 살리고, 점수 · 의존성 · 자동 배정 · 완료 처리를 추가했다.
+- 스케치의 버그 10여 개를 고쳤다. (`Optianl` · `prioirty` 등 오타, 위치 인자로 넘겨 저장되지 않던 우선순위, 도구 목록에서 빠진 배정 도구 등)
+- `--demo`는 결제 장애(P0)가 들어오면 큐 맨 앞이 바뀌고, 로그인 구현을 완료하면 QA 작업의 대기가 풀리는 과정을 보여준다.
+
+---
+
+## 21. Exploration and Discovery
+
+**파일:** `21-exploration-and-discovery.py`
+
+- 답이 아직 아무도 모르는 곳에 있을 때, 에이전트가 가설을 세우고 실험하고 배우며 새로운 것을 찾아낸다.
+- **가설 생성 · 진화**: 넓게 브레인스토밍하고, 이후에는 좋거나 예상 밖이었던 결과를 조금씩 바꿔 다음 후보를 만든다.
+- **검토**: 안전 규칙을 어기거나 이미 실험한 가설을 걸러낸다.
+- **순위**: 판정자 LLM이 가설을 둘씩 비교하고 Elo 점수로 순위를 매긴다. 비싼 실험 전에 싼 토론으로 추린다.
+- **탐색 vs 활용**: 실험 예산 대부분은 순위 상위(활용)에, 일부는 아직 안 해 본 가설(탐색)에 쓴다.
+- **메타 리뷰**: 예측과 실측의 차이(놀라움)에서 지식을 뽑아 다음 라운드의 판정자에게 알려 준다.
+- 예제는 가상 실험실에서 전해질 조합(온도 · 첨가제 · 농도)을 탐색하는 연구 에이전트다. (조합 · 수치는 모두 지어낸 것)
+
+![Exploration and Discovery Workflow](images/21-exploration-and-discovery.svg)
+
+**핵심 코드:**
+```python
+for a, b in combinations(candidates, 2):           # [D3] Elo 토너먼트: 판정자 LLM 이 1:1 로 비교
+    verdict = json.loads(judge_chain.invoke(...))
+    winner, loser = (a, b) if verdict["winner"] == "A" else (b, a)
+    expected = 1 / (1 + 10 ** ((loser["elo"] - winner["elo"]) / 400))
+    winner["elo"] += ELO_K * (1 - expected)
+    loser["elo"] -= ELO_K * (1 - expected)
+
+exploit = state["ranked"][:exploit_count]          # [D4] 활용: Elo 상위
+explore = sorted(remaining, key=lambda c: (-novelty(c, tried), c["elo"]))[:state["exploration_slots"]]
+                                                   # 탐색: 가장 새로운 가설 (동률이면 판정자가 가장 낮게 본 것)
+
+if gap >= SURPRISE_THRESHOLD:                      # [D5] 예상 밖 결과 → 지식 → 다음 라운드 판정자에게
+    new_knowledge.append({"additive": ..., "min_conc": ..., "bonus": gap, "text": ...})
+```
+
+**참고:**
+- 원래 파일은 비어 있어, 책 21장이 소개하는 Google Co-Scientist의 에이전트 구성(Generation · Reflection · Ranking · Evolution · Meta-review)을 바탕으로 새로 작성했다.
+- Co-Scientist는 실험을 사람 연구자에게 맡기지만, 여기서는 가상 실험실 도구로 바로 측정한다.
+- `--demo`는 같은 실험 예산으로 두 전략을 비교한다.
+  - 활용만(탐색 슬롯 0): 판정자의 통념(베타 첨가제)만 따라가다 77점에서 멈춘다.
+  - 탐색 + 활용(탐색 슬롯 1): 판정자가 꼴찌로 본 감마 조합에서 예측보다 +30 높은 결과를 얻고, 이를 지식으로 삼아 2라운드에 93점 조합을 찾는다.
+- 대화 모드에서 탐색 슬롯을 3(탐색만)으로 주면 발견은 하지만 활용하지 않아 88점에서 멈춘다. 둘 사이의 균형이 중요하다.
+
+---
+
 ## 실행 방법
 
 ```bash
@@ -742,6 +1030,12 @@ python 12-exception-handling-and-recovery.py   # (대화형 입력, --demo: 예�
 python 13-human-in-the-loop.py                 # (대화형 입력 + 사람 응답, --demo: 예시 4개 자동 실행)
 python 14-knowledge-retrieval-rag.py           # (대화형 질문, --demo: 예시 4개 자동 실행)
 python 15-inter-agent-communication-a2a.py     # (대화형 요청, --demo: 예시 5개 / --server: A2A 서버 실행)
+python 16-resource-aware-optimization.py       # (대화형 질문, --demo: 예시 5개 + 세션 비용 요약)
+python 17-reasoning-techniques.py              # (대화형 질문, --demo: 예시 3개 자동 실행)
+python 18-guardrails-safety-patterns.py        # (대화형 메시지, --demo: 예시 6개 + 감사 로그 요약)
+python 19-evaluation-and-monitoring.py         # (v2 와 대화 + 모니터링, --demo: v1 · v2 평가 · 배포 게이트 비교)
+python 20-prioritization.py                    # (대화형 요청, --demo: 예시 6개 자동 실행)
+python 21-exploration-and-discovery.py         # (탐색 슬롯 수 입력, --demo: 활용만 vs 탐색 + 활용 비교)
 ```
 
 ---
@@ -765,4 +1059,10 @@ python 15-inter-agent-communication-a2a.py     # (대화형 요청, --demo: 예�
 | **Human-in-the-Loop** | 중요한 결정 앞에서 `interrupt`로 멈추고 사람의 승인·응답을 받아 `Command(resume)`로 재개 (LangGraph + checkpointer) | 고객 지원 이관 승인, 결제·삭제 등 되돌리기 어려운 작업 확인, 사람만 아는 정보(해결 여부) 수집 |
 | **Knowledge Retrieval (RAG)** | 문서를 청킹 · 임베딩해 색인하고, 질문과 유사한 청크만 근거로 답변 (기준점 미달 시 모른다고 답변) | 사내 문서 Q&A, 고객 지원 FAQ, 최신 정보가 필요한 답변 |
 | **Inter-Agent Communication (A2A)** | 에이전트 카드로 상대를 찾고, JSON-RPC 메시지 · 태스크 상태로 서로 다른 에이전트가 협업 | 팀 · 회사 간 에이전트 연동, 전문 에이전트 위임, 프레임워크가 다른 에이전트 조합 |
+| **Resource-Aware Optimization** | 경량 모델로 난이도를 분류하고, 예상 비용과 남은 예산을 비교해 모델을 고르거나 낮춤 (LangGraph) | 비용 민감한 챗봇, 모델 여러 개를 섞어 쓰는 서비스, 예산 상한이 있는 에이전트 |
+| **Reasoning Techniques** | 질의 분해 · 병렬 검색 · 지식 공백 점검 루프 · 코드 계산(PAL)으로 생각하는 과정을 거쳐 답변 (LangGraph `Send`) | 딥 리서치, 수치 계산이 필요한 질의응답, 여러 출처를 종합하는 보고서 |
+| **Guardrails / Safety Patterns** | 규칙 검사 → 정책 집행자 LLM 판정 → 형식 검증(재시도 · fail-closed) → 출력 검사의 다층 방어 (LangGraph + Pydantic) | 고객 지원 챗봇, 개인정보를 다루는 에이전트, 탈옥 · 범위 밖 요청 차단 |
+| **Evaluation and Monitoring** | 평가 세트로 정답 · 궤적 · Judge 점수를 재 배포 게이트를 통과시키고, 콜백으로 토큰 · 지연을 기록 | 프롬프트 · 모델 변경 전 회귀 검사, 운영 중 비용 · 지연 추적 |
+| **Prioritization** | 기준값 → 점수 → 등급으로 작업 큐를 정렬하고, 새 요청 · 완료에 따라 다시 정렬 (LangGraph ReAct) | 작업 관리 · PM 에이전트, 장애 대응 우선순위, 여러 목표를 가진 에이전트의 실행 순서 결정 |
+| **Exploration and Discovery** | 가설 생성 → Elo 토너먼트 → 활용 + 탐색 실험 → 메타 리뷰 루프로 미지의 해답을 발견 (LangGraph) | 과학 가설 탐색, 실험 설계 · 최적화, 선입견 밖의 대안 찾기 |
 
