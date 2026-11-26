@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 755" width="660" height="755" style="background:#FFFFFF">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+  </defs>
+  <rect width="660" height="755" fill="#FFFFFF"/>
+  <rect x="308" y="9" width="44" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#333333" stroke-width="1"/>
+  <text x="330" y="20" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">start</text>
+  <polyline points="330,31 330,55" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="140" y="55" width="380" height="40" fill="#ECECFF" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="68" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">M1. 연구 목표 입력</text>
+  <text x="330" y="82" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(수명 점수 90 이상인 온도 · 첨가제 · 농도 조합 찾기)</text>
+  <rect x="30" y="130" width="610" height="470" fill="#FBF4FB" stroke="#E53935" stroke-width="1"/>
+  <polyline points="330,95 330,174" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="308" y="174" width="44" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#333333" stroke-width="1"/>
+  <text x="330" y="185" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">start</text>
+  <polyline points="330,196 330,215" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="140" y="215" width="380" height="40" fill="#ECECFF" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="228" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">D1. generate (Generation · Evolution)</text>
+  <text x="330" y="242" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(1라운드: 브레인스토밍 / 이후: 상위 · 놀라운 결과 변형)</text>
+  <polyline points="330,255 330,285" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="140" y="285" width="380" height="40" fill="#ECECFF" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="298" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">D2. review (Reflection · Proximity)</text>
+  <text x="330" y="312" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(안전 규칙 위반 · 이미 실험한 조합 제거)</text>
+  <polyline points="330,325 330,355" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="140" y="355" width="380" height="40" fill="#ECECFF" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="368" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">D3. rank (Elo 토너먼트)</text>
+  <text x="330" y="382" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(판정자 LLM 이 1:1 비교 → 통념 + 학습된 지식)</text>
+  <polyline points="330,395 330,425" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="180" y="425" width="300" height="40" fill="#E8F5E9" stroke="#43A047" stroke-width="1.5"/>
+  <text x="330" y="438" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">D4. experiment</text>
+  <text x="330" y="452" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(Elo 상위 = 활용 · 가장 새로운 것 = 탐색)</text>
+  <rect x="495" y="425" width="120" height="40" fill="#E3F2FD" stroke="#1E88E5" stroke-width="1.5"/>
+  <text x="555" y="438" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">가상 실험실</text>
+  <text x="555" y="452" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(숨겨진 정답)</text>
+  <polyline points="480,445 494,445" fill="none" stroke="#999999" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <polyline points="330,465 330,495" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="140" y="495" width="380" height="40" fill="#FFF3E0" stroke="#FB8C00" stroke-width="1.5"/>
+  <text x="330" y="508" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">D5. meta_review (Meta-review)</text>
+  <text x="330" y="522" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(예측 vs 실측 → 놀라운 결과를 지식으로)</text>
+  <polyline points="520,515 630,515 630,375 521,375" fill="none" stroke="#999999" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <text x="622" y="487" text-anchor="end" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">새 지식 → 판정자</text>
+  <polyline points="140,515 60,515 60,235 139,235" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <text x="66" y="362" text-anchor="start" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">목표 미달 &amp;</text>
+  <text x="66" y="376" text-anchor="start" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">라운드 남음</text>
+  <polyline points="330,535 330,565" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <text x="338" y="554" text-anchor="start" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">목표 달성 / 최대 라운드</text>
+  <rect x="308" y="565" width="44" height="22" rx="11" ry="11" fill="#9370DB" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="576" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF">end</text>
+  <polyline points="330,587 330,635" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="130" y="635" width="400" height="40" fill="#ECECFF" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="648" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">M2. 연구 보고서</text>
+  <text x="330" y="662" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(최고 조합 · 실험 기록 · 배운 지식 · 실험한 비율)</text>
+  <polyline points="330,675 330,705" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="308" y="705" width="44" height="22" rx="11" ry="11" fill="#9370DB" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="716" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF">end</text>
+  <text x="330" y="146" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#E53935" stroke="#FBF4FB" stroke-width="4" stroke-linejoin="round" paint-order="stroke">탐색 그래프 (Co-Scientist 구조, 최대 3라운드)</text>
+  <text x="330" y="159" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="10" fill="#E53935" stroke="#FBF4FB" stroke-width="4" stroke-linejoin="round" paint-order="stroke">(라운드당 실험 3개 = 활용 + 탐색 · 점선은 실험과 지식의 흐름)</text>
+</svg>

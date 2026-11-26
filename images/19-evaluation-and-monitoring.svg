@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 830" width="660" height="830" style="background:#FFFFFF">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+  </defs>
+  <rect width="660" height="830" fill="#FFFFFF"/>
+  <rect x="308" y="9" width="44" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#333333" stroke-width="1"/>
+  <text x="330" y="20" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">start</text>
+  <polyline points="330,31 330,55" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="130" y="55" width="400" height="40" fill="#ECECFF" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="68" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">M1. 평가 세트 준비 (EVAL_DATASET)</text>
+  <text x="330" y="82" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(질문 · 참고 답변 · 핵심 사실 · 기대 도구 궤적 × 4 케이스)</text>
+  <rect x="30" y="130" width="610" height="440" fill="#FBF4FB" stroke="#E53935" stroke-width="1"/>
+  <polyline points="330,95 330,174" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="308" y="174" width="44" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#333333" stroke-width="1"/>
+  <text x="330" y="185" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">start</text>
+  <polyline points="330,196 330,215" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="200" y="215" width="260" height="40" fill="#ECECFF" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="228" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">A1. plan_tools (v1 / v2 프롬프트)</text>
+  <text x="330" y="242" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(쓸 도구와 인자 → JSON)</text>
+  <polyline points="330,255 330,285" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <text x="338" y="274" text-anchor="start" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">도구 있음</text>
+  <rect x="200" y="285" width="260" height="40" fill="#E3F2FD" stroke="#1E88E5" stroke-width="1.5"/>
+  <text x="330" y="298" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">A2. call_tools</text>
+  <text x="330" y="312" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(도구 실행 → 궤적 기록)</text>
+  <polyline points="330,325 330,355" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <polyline points="200,235 170,235 170,375 199,375" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <text x="176" y="345" text-anchor="start" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">도구 없음</text>
+  <rect x="200" y="355" width="260" height="40" fill="#ECECFF" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="368" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">A3. answer</text>
+  <text x="330" y="382" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(도구 결과 근거로 답변)</text>
+  <rect x="490" y="265" width="140" height="40" fill="#FFF3E0" stroke="#FB8C00" stroke-width="1.5"/>
+  <text x="560" y="278" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">LLMInteraction</text>
+  <text x="560" y="292" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">Monitor (콜백)</text>
+  <text x="560" y="320" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">토큰 · 지연 · 도구</text>
+  <text x="560" y="334" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">⚠ 200ms 초과 경고</text>
+  <polyline points="460,235 560,235 560,264" fill="none" stroke="#999999" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <polyline points="460,295 489,295" fill="none" stroke="#999999" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <polyline points="460,375 560,375 560,343" fill="none" stroke="#999999" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <polyline points="330,395 330,420" fill="none" stroke="#333333" stroke-width="1"/>
+  <polyline points="140,420 520,420" fill="none" stroke="#333333" stroke-width="1"/>
+  <polyline points="140,420 140,445" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="60" y="445" width="160" height="40" fill="#ECECFF" stroke="#9370DB" stroke-width="1"/>
+  <text x="140" y="458" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">E1. 정답 평가</text>
+  <text x="140" y="472" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(EM · 핵심 사실 · F1)</text>
+  <polyline points="140,485 140,510" fill="none" stroke="#333333" stroke-width="1"/>
+  <polyline points="330,420 330,445" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="250" y="445" width="160" height="40" fill="#ECECFF" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="458" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">E2. 궤적 평가</text>
+  <text x="330" y="472" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(일치 · 정밀도 · 재현율)</text>
+  <polyline points="330,485 330,510" fill="none" stroke="#333333" stroke-width="1"/>
+  <polyline points="520,420 520,445" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="440" y="445" width="160" height="40" fill="#ECECFF" stroke="#9370DB" stroke-width="1"/>
+  <text x="520" y="458" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">E3. LLM-as-a-Judge</text>
+  <text x="520" y="472" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(루브릭 1~5점 · JSON)</text>
+  <polyline points="520,485 520,510" fill="none" stroke="#333333" stroke-width="1"/>
+  <polyline points="140,510 520,510" fill="none" stroke="#333333" stroke-width="1"/>
+  <polyline points="330,510 330,535" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="308" y="535" width="44" height="22" rx="11" ry="11" fill="#9370DB" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="546" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF">end</text>
+  <polyline points="308,546 40,546 40,185 307,185" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <text x="46" y="290" text-anchor="start" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">다음 케이스</text>
+  <text x="46" y="304" text-anchor="start" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">/ 다음 버전</text>
+  <polyline points="330,557 330,605" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="120" y="605" width="420" height="40" fill="#ECECFF" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="618" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">M3. 버전 비교표 · 배포 게이트 (DEPLOY_GATE)</text>
+  <text x="330" y="632" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(핵심 사실 100% · 궤적 75% · Judge 4.0 · 평균 지연 300ms)</text>
+  <polyline points="330,645 330,665" fill="none" stroke="#333333" stroke-width="1"/>
+  <polyline points="190,665 470,665" fill="none" stroke="#333333" stroke-width="1"/>
+  <polyline points="190,665 190,700" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <polyline points="470,665 470,700" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <text x="198" y="686" text-anchor="start" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">모든 기준 통과</text>
+  <text x="478" y="686" text-anchor="start" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">하나라도 미달</text>
+  <rect x="100" y="700" width="180" height="40" fill="#E8F5E9" stroke="#43A047" stroke-width="1.5"/>
+  <text x="190" y="713" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">✓ 배포 가능 (v2)</text>
+  <text x="190" y="727" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(지연 경고는 모니터링으로 추적)</text>
+  <rect x="380" y="700" width="180" height="40" fill="#FFEBEE" stroke="#E53935" stroke-width="1.5"/>
+  <text x="470" y="713" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">✗ 배포 불가 (v1)</text>
+  <text x="470" y="727" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(핵심 사실 · 궤적 기준 미달)</text>
+  <polyline points="190,740 190,760" fill="none" stroke="#333333" stroke-width="1"/>
+  <polyline points="470,740 470,760" fill="none" stroke="#333333" stroke-width="1"/>
+  <polyline points="190,760 470,760" fill="none" stroke="#333333" stroke-width="1"/>
+  <polyline points="330,760 330,785" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="308" y="785" width="44" height="22" rx="11" ry="11" fill="#9370DB" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="796" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF">end</text>
+  <text x="330" y="146" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#E53935" stroke="#FBF4FB" stroke-width="4" stroke-linejoin="round" paint-order="stroke">평가 루프 (버전 × 평가 케이스마다 반복)</text>
+  <text x="330" y="159" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="10" fill="#E53935" stroke="#FBF4FB" stroke-width="4" stroke-linejoin="round" paint-order="stroke">(에이전트 실행 → 3가지 평가 · 점선은 콜백이 모니터에 기록하는 흐름)</text>
+</svg>

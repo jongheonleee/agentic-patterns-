@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 780" width="660" height="780" style="background:#FFFFFF">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+  </defs>
+  <rect width="660" height="780" fill="#FFFFFF"/>
+  <rect x="308" y="9" width="44" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#333333" stroke-width="1"/>
+  <text x="330" y="20" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">start</text>
+  <polyline points="330,31 330,55" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="140" y="55" width="380" height="40" fill="#ECECFF" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="68" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">M1. 사용자 요청 입력</text>
+  <text x="330" y="82" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(예: 결제 페이지가 전부 500 에러야! 지금 당장 고쳐야 해.)</text>
+  <rect x="30" y="130" width="610" height="490" fill="#FBF4FB" stroke="#E53935" stroke-width="1"/>
+  <polyline points="330,95 330,174" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="308" y="174" width="44" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#333333" stroke-width="1"/>
+  <text x="330" y="185" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">start</text>
+  <polyline points="330,196 330,215" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="160" y="215" width="340" height="40" fill="#ECECFF" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="228" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">P1. agent (생각 → 다음 행동 결정)</text>
+  <text x="330" y="242" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(대화 기록 + 도구 결과 → tool_calls)</text>
+  <polyline points="330,255 330,295" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <text x="338" y="279" text-anchor="start" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">tool_calls 있음</text>
+  <rect x="160" y="295" width="340" height="40" fill="#ECECFF" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="308" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">P2. tools (ToolNode)</text>
+  <text x="330" y="322" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(도구 실행 → 관찰 ToolMessage)</text>
+  <polyline points="160,315 90,315 90,235 159,235" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <text x="96" y="268" text-anchor="start" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">관찰 →</text>
+  <text x="96" y="282" text-anchor="start" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">다시 생각</text>
+  <polyline points="500,235 630,235 630,591 353,591" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <text x="622" y="262" text-anchor="end" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">tool_calls 없음</text>
+  <text x="622" y="276" text-anchor="end" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">(최종 답변)</text>
+  <rect x="40" y="355" width="580" height="125" rx="6" ry="6" fill="none" stroke="#999999" stroke-width="1" stroke-dasharray="4,3"/>
+  <polyline points="330,335 330,354" fill="none" stroke="#999999" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <text x="48" y="369" text-anchor="start" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">pm_tools</text>
+  <rect x="55" y="375" width="170" height="40" fill="#ECECFF" stroke="#9370DB" stroke-width="1"/>
+  <text x="140" y="388" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">create_task</text>
+  <text x="140" y="402" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(작업 · 기술 · 선행 작업)</text>
+  <rect x="245" y="375" width="170" height="40" fill="#FFF3E0" stroke="#FB8C00" stroke-width="1.5"/>
+  <text x="330" y="388" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">assess_priority</text>
+  <text x="330" y="402" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(긴급×3 + 영향×2 − 작업량)</text>
+  <rect x="435" y="375" width="170" height="40" fill="#ECECFF" stroke="#9370DB" stroke-width="1"/>
+  <text x="520" y="388" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">assign_task_to_worker</text>
+  <text x="520" y="402" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(지정 / 기술 · 부하로 자동)</text>
+  <rect x="140" y="430" width="180" height="40" fill="#ECECFF" stroke="#9370DB" stroke-width="1"/>
+  <text x="230" y="443" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">complete_task</text>
+  <text x="230" y="457" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(완료 → 대기 작업 해제)</text>
+  <rect x="340" y="430" width="180" height="40" fill="#ECECFF" stroke="#9370DB" stroke-width="1"/>
+  <text x="430" y="443" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">list_all_tasks</text>
+  <text x="430" y="457" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(정렬된 작업 큐 조회)</text>
+  <polyline points="330,480 330,510" fill="none" stroke="#999999" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <text x="338" y="499" text-anchor="start" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">읽고 쓰기</text>
+  <rect x="120" y="510" width="420" height="40" fill="#E8F5E9" stroke="#43A047" stroke-width="1.5"/>
+  <text x="330" y="523" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">SuperSimpleTaskManager (작업 저장소 · 작업 큐)</text>
+  <text x="330" y="537" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(정렬: 시작 가능 → 등급 P0~P2 → 점수 → 등록 순)</text>
+  <rect x="308" y="580" width="44" height="22" rx="11" ry="11" fill="#9370DB" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="591" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF">end</text>
+  <polyline points="330,602 330,655" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="140" y="655" width="380" height="40" fill="#ECECFF" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="668" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">M2. 답변 + 정렬된 작업 큐 출력</text>
+  <text x="330" y="682" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(맨 앞 작업이 바뀌면 ↑ 재우선순위 표시)</text>
+  <polyline points="140,675 15,675 15,75 139,75" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <text x="21" y="114" text-anchor="start" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">다음 요청</text>
+  <polyline points="330,695 330,735" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <text x="338" y="718" text-anchor="start" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">종료 (q / --demo 끝)</text>
+  <rect x="308" y="735" width="44" height="22" rx="11" ry="11" fill="#9370DB" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="746" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF">end</text>
+  <text x="330" y="146" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#E53935" stroke="#FBF4FB" stroke-width="4" stroke-linejoin="round" paint-order="stroke">PM 에이전트 그래프 (ReAct: 생각 → 행동 → 관찰 반복)</text>
+  <text x="330" y="159" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="10" fill="#E53935" stroke="#FBF4FB" stroke-width="4" stroke-linejoin="round" paint-order="stroke">(주황: 우선순위 등급은 LLM 이 아니라 공식이 계산 · 초록: 요청이 끝나도 유지되는 작업 큐)</text>
+</svg>

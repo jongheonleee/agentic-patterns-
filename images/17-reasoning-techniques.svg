@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 805" width="660" height="805" style="background:#FFFFFF">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+  </defs>
+  <rect width="660" height="805" fill="#FFFFFF"/>
+  <rect x="308" y="9" width="44" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#333333" stroke-width="1"/>
+  <text x="330" y="20" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">start</text>
+  <polyline points="330,31 330,55" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="150" y="55" width="360" height="40" fill="#ECECFF" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="68" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">M1. 사용자 질문 입력</text>
+  <text x="330" y="82" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(예: 합계출산율은 2015년 대비 2023년에 몇 % 줄었어?)</text>
+  <rect x="30" y="130" width="610" height="530" fill="#FBF4FB" stroke="#E53935" stroke-width="1"/>
+  <polyline points="330,95 330,174" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="308" y="174" width="44" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#333333" stroke-width="1"/>
+  <text x="330" y="185" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">start</text>
+  <polyline points="330,196 330,215" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="130" y="215" width="400" height="40" fill="#ECECFF" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="228" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">R1. generate_query (분해 · CoT)</text>
+  <text x="330" y="242" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(필요한 사실을 단계적으로 생각 → 검색 질의 N개 + 계산 필요 여부)</text>
+  <polyline points="330,255 330,280" fill="none" stroke="#333333" stroke-width="1"/>
+  <text x="338" y="272" text-anchor="start" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">Send × N</text>
+  <polyline points="170,280 490,280" fill="none" stroke="#333333" stroke-width="1"/>
+  <polyline points="170,280 170,305" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="100" y="305" width="140" height="40" fill="#E3F2FD" stroke="#1E88E5" stroke-width="1.5"/>
+  <text x="170" y="318" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">R2. web_research</text>
+  <text x="170" y="332" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(질의 1 → 요약 [S#])</text>
+  <polyline points="170,345 170,370" fill="none" stroke="#333333" stroke-width="1"/>
+  <polyline points="330,280 330,305" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="260" y="305" width="140" height="40" fill="#E3F2FD" stroke="#1E88E5" stroke-width="1.5"/>
+  <text x="330" y="318" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">R2. web_research</text>
+  <text x="330" y="332" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(질의 2 → 요약 [S#])</text>
+  <polyline points="330,345 330,370" fill="none" stroke="#333333" stroke-width="1"/>
+  <polyline points="490,280 490,305" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="420" y="305" width="140" height="40" fill="#E3F2FD" stroke="#1E88E5" stroke-width="1.5"/>
+  <text x="490" y="318" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">R2. web_research</text>
+  <text x="490" y="332" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(질의 N → 요약 [S#])</text>
+  <polyline points="490,345 490,370" fill="none" stroke="#333333" stroke-width="1"/>
+  <polyline points="170,370 490,370" fill="none" stroke="#333333" stroke-width="1"/>
+  <polyline points="330,370 330,395" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="160" y="395" width="340" height="40" fill="#ECECFF" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="408" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">R3. reflection (자기 교정)</text>
+  <text x="330" y="422" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(충분한가? 지식 공백은? 후속 질의는?)</text>
+  <polyline points="160,415 60,415 60,325 99,325" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <text x="66" y="384" text-anchor="start" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">부족 &amp; 루프 남음</text>
+  <text x="66" y="398" text-anchor="start" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">(후속 질의 Send)</text>
+  <polyline points="330,435 330,485" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <text x="338" y="458" text-anchor="start" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">충분 &amp; 계산 필요</text>
+  <rect x="180" y="485" width="300" height="40" fill="#E8F5E9" stroke="#43A047" stroke-width="1.5"/>
+  <text x="330" y="498" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">R4. compute (PAL)</text>
+  <text x="330" y="512" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(LLM 은 코드만 작성 → 실행기가 계산)</text>
+  <polyline points="500,415 590,415 590,575 501,575" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <text x="582" y="456" text-anchor="end" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">충분 · 계산 없음</text>
+  <text x="582" y="470" text-anchor="end" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#666666">/ 최대 루프 도달</text>
+  <polyline points="330,525 330,555" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="160" y="555" width="340" height="40" fill="#ECECFF" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="568" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">R5. finalize_answer</text>
+  <text x="330" y="582" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(요약 + 계산 결과만 근거로 답변 · 출처 인용)</text>
+  <polyline points="330,595 330,620" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="308" y="620" width="44" height="22" rx="11" ry="11" fill="#9370DB" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="631" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF">end</text>
+  <polyline points="330,642 330,695" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="140" y="695" width="380" height="40" fill="#ECECFF" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="708" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="12" fill="#333333">M2. 답변 출력</text>
+  <text x="330" y="722" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#333333">(답변 · 인용 출처 · 질의 수 · 루프 수 · PAL 사용 여부)</text>
+  <polyline points="330,735 330,765" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="308" y="765" width="44" height="22" rx="11" ry="11" fill="#9370DB" stroke="#9370DB" stroke-width="1"/>
+  <text x="330" y="776" dy="0.35em" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF">end</text>
+  <text x="330" y="146" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" fill="#E53935" stroke="#FBF4FB" stroke-width="4" stroke-linejoin="round" paint-order="stroke">리서치 그래프 (pro-search-agent, 최대 2루프)</text>
+  <text x="330" y="159" text-anchor="middle" font-family="'Trebuchet MS', Verdana, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="10" fill="#E53935" stroke="#FBF4FB" stroke-width="4" stroke-linejoin="round" paint-order="stroke">(파란 노드는 검색 도구, 초록 노드는 코드 실행기 — 생각은 LLM, 행동은 도구가 한다)</text>
+</svg>
